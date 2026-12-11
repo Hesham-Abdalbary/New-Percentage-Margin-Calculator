@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clear percentage, margin, and markup calculator.">
+  <title>Percentage &amp; Margin Calculator</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page-glow page-glow--one" aria-hidden="true"></div>
+  <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+  <main class="site-shell">
+    <header class="hero">
+      <h1>Percentage &amp; Margin Calculator</h1>
+      <p class="hero__intro">Check percentages, compare changes, and price with confidence.</p>
+    </header>
+
+    <section class="calculator" aria-labelledby="calculator-heading">
+      <h2 class="sr-only" id="calculator-heading">Choose a calculator</h2>
+
+      <input class="tab-control" type="radio" name="calculator-tab" id="tab-of-number" checked>
+      <input class="tab-control" type="radio" name="calculator-tab" id="tab-change">
+      <input class="tab-control" type="radio" name="calculator-tab" id="tab-margin">
+
+      <nav class="tab-list" aria-label="Calculator types">
+        <label class="tab" for="tab-of-number">
+          <span>% of a number</span>
+        </label>
+        <label class="tab" for="tab-change">
+          <span>% change</span>
+        </label>
+        <label class="tab" for="tab-margin">
+          <span>Margin &amp; markup</span>
+        </label>
+      </nav>
+
+      <div class="panels">
+        <article class="panel panel--of-number" aria-labelledby="of-number-title">
+          <div class="panel__heading">
+            <div>
+              <p class="panel__kicker">Percentage of a number</p>
+              <h3 id="of-number-title">Find the part of a whole</h3>
+            </div>
+            <span class="live-badge"><span aria-hidden="true"></span>Updates live</span>
+          </div>
+
+          <div class="sentence-input" aria-label="Percentage of a number inputs">
+            <span>What is</span>
+            <label class="field-wrap">
+              <span class="sr-only">Percentage</span>
+              <input type="text" inputmode="decimal" placeholder="20" aria-label="Percentage" data-field="percentage" autocomplete="off">
+            </label>
+            <span class="operator">%</span>
+            <span>of</span>
+            <label class="field-wrap field-wrap--wide">
+              <span class="sr-only">Number</span>
+              <input type="text" inputmode="decimal" placeholder="80" aria-label="Number" data-field="number" autocomplete="off">
+            </label>
+            <span>?</span>
+          </div>
+
+          <div class="formula" aria-label="Formula">
+            <span class="formula__label">Formula</span>
+            <span>Percentage × Number ÷ 100</span>
+          </div>
+
+          <div class="result-card" aria-live="polite">
+            <p class="result-card__label">Your answer</p>
+            <p class="result-sentence" data-result-sentence>Enter both numbers above to see the answer here.</p>
+            <div class="proportion" aria-label="Percentage shown as a proportion">
+              <div class="proportion__labels">
+                <span>Part</span>
+                <span>Whole</span>
+              </div>
+              <div class="proportion__track"><span data-proportion-fill style="width: 0%"></span></div>
+            </div>
+          </div>
+
+          <section class="steps" data-steps hidden aria-label="Calculation steps">
+            <p class="steps__title">How it was calculated</p>
+            <ol class="steps__list" data-steps-list></ol>
+          </section>
+
+          <div class="panel__actions">
+            <button class="button button--quiet" type="button" data-action="reset">
+              <span aria-hidden="true">↻</span> <span data-button-label>Reset</span>
+            </button>
+            <button class="button button--secondary" type="button" data-action="copy">
+              <span aria-hidden="true">▣</span> <span data-button-label>Copy result</span>
+            </button>
+            <button class="button button--primary" type="button" data-action="steps" aria-expanded="false">
+              <span aria-hidden="true">≡</span> <span data-button-label>Show steps</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="panel panel--change" aria-labelledby="change-title">
+          <div class="panel__heading">
+            <div>
+              <p class="panel__kicker">Percentage change</p>
+              <h3 id="change-title">Measure an increase or decrease</h3>
+            </div>
+            <span class="live-badge"><span aria-hidden="true"></span>Updates live</span>
+          </div>
+
+          <div class="sentence-input" aria-label="Percentage change inputs">
+            <span>From</span>
+            <label class="field-wrap field-wrap--wide">
+              <span class="sr-only">Starting number</span>
+              <input type="text" inputmode="decimal" placeholder="80" aria-label="Starting number" data-field="from" autocomplete="off">
+            </label>
+            <span>to</span>
+            <label class="field-wrap field-wrap--wide">
+              <span class="sr-only">New number</span>
+              <input type="text" inputmode="decimal" placeholder="100" aria-label="New number" data-field="to" autocomplete="off">
+            </label>
+            <span>.</span>
+          </div>
+
+          <div class="formula" aria-label="Formula">
+            <span class="formula__label">Formula</span>
+            <span>(New − Original) ÷ Original × 100</span>
+          </div>
+
+          <div class="result-card result-card--change" aria-live="polite">
+            <p class="result-card__label">Your answer</p>
+            <p class="result-sentence" data-result-sentence>Enter a starting and new number to see the change here.</p>
+            <div class="change-hint">
+              <span class="change-hint__icon" aria-hidden="true">±</span>
+              <p>The result will clearly say whether the figure increased or decreased.</p>
+            </div>
+          </div>
+
+          <section class="steps" data-steps hidden aria-label="Calculation steps">
+            <p class="steps__title">How it was calculated</p>
+            <ol class="steps__list" data-steps-list></ol>
+          </section>
+
+          <div class="panel__actions">
+            <button class="button button--quiet" type="button" data-action="reset">
+              <span aria-hidden="true">↻</span> <span data-button-label>Reset</span>
+            </button>
+            <button class="button button--secondary" type="button" data-action="copy">
+              <span aria-hidden="true">▣</span> <span data-button-label>Copy result</span>
+            </button>
+            <button class="button button--primary" type="button" data-action="steps" aria-expanded="false">
+              <span aria-hidden="true">≡</span> <span data-button-label>Show steps</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="panel panel--margin" aria-labelledby="margin-title">
+          <div class="panel__heading">
+            <div>
+              <p class="panel__kicker">Margin &amp; markup</p>
+              <h3 id="margin-title">Price without mixing them up</h3>
+            </div>
+            <span class="live-badge"><span aria-hidden="true"></span>Updates live</span>
+          </div>
+
+          <div class="sentence-input sentence-input--margin" aria-label="Margin and markup inputs">
+            <span>I sell for</span>
+            <label class="field-wrap field-wrap--money">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="sr-only">Selling price</span>
+              <input type="text" inputmode="decimal" placeholder="80" aria-label="Selling price" data-field="sellingPrice" autocomplete="off">
+            </label>
+            <span>and it costs me</span>
+            <label class="field-wrap field-wrap--money">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="sr-only">Cost price</span>
+              <input type="text" inputmode="decimal" placeholder="50" aria-label="Cost price" data-field="cost" autocomplete="off">
+            </label>
+            <span>.</span>
+          </div>
+
+          <div class="formula formula--split" aria-label="Formulas">
+            <span><strong>Margin</strong> Profit ÷ Selling price × 100</span>
+            <span><strong>Markup</strong> Profit ÷ Cost × 100</span>
+          </div>
+
+          <div class="result-card" aria-live="polite">
+            <p class="result-card__label">Your answer</p>
+            <p class="result-sentence" data-result-sentence>Enter your selling price and cost to compare margin and markup.</p>
+
+            <div class="comparison-grid">
+              <div class="comparison comparison--margin">
+                <p>Margin</p>
+                <strong data-result-margin>—</strong>
+                <span>profit as a share of the selling price</span>
+              </div>
+              <div class="comparison comparison--markup">
+                <p>Markup</p>
+                <strong data-result-markup>—</strong>
+                <span>profit as a share of the cost</span>
+              </div>
+            </div>
+
+            <div class="proportion" aria-label="Selling price proportion">
+              <div class="proportion__labels">
+                <span>Cost</span>
+                <span>Profit</span>
+              </div>
+              <div class="proportion__track proportion__track--price"><span data-proportion-fill style="width: 0%"></span></div>
+            </div>
+          </div>
+
+          <section class="steps" data-steps hidden aria-label="Calculation steps">
+            <p class="steps__title">How it was calculated</p>
+            <ol class="steps__list" data-steps-list></ol>
+          </section>
+
+          <div class="panel__actions">
+            <button class="button button--quiet" type="button" data-action="reset">
+              <span aria-hidden="true">↻</span> <span data-button-label>Reset</span>
+            </button>
+            <button class="button button--secondary" type="button" data-action="copy">
+              <span aria-hidden="true">▣</span> <span data-button-label>Copy result</span>
+            </button>
+            <button class="button button--primary" type="button" data-action="steps" aria-expanded="false">
+              <span aria-hidden="true">≡</span> <span data-button-label>Show steps</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="privacy-note">
+      <span class="privacy-note__icon" aria-hidden="true">✓</span>
+      <p><strong>Your numbers stay on your device.</strong> Nothing you enter is sent or saved anywhere.</p>
+    </footer>
+  </main>
+  <script src="js/calc.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/modes.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
